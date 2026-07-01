@@ -1,0 +1,6 @@
+{
+  "name": "Monev - Supervisi Kepala Sekolah",
+  "description": "Aplikasi Monitoring, Evaluasi, dan Supervisi Akademik Kepala Sekolah Profesional untuk memantau program kerja, kinerja guru, dan penjaminan mutu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
