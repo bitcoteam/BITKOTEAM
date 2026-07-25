@@ -264,8 +264,11 @@ interface DataSekolahProps {
 
 export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) {
   const [isEditing, setIsEditing] = useState(false);
+  const [name, setName] = useState(profile.name);
+  const [npsn, setNpsn] = useState(profile.npsn);
   const [headmaster, setHeadmaster] = useState(profile.headmaster);
   const [nipHeadmaster, setNipHeadmaster] = useState(profile.nipHeadmaster);
+  const [committeeChair, setCommitteeChair] = useState(profile.committeeChair || 'Ir. H. Syarifudin, M.T.');
   const [address, setAddress] = useState(profile.address);
   const [totalTeachers, setTotalTeachers] = useState(String(profile.totalTeachers));
   const [totalStudents, setTotalStudents] = useState(String(profile.totalStudents));
@@ -274,8 +277,11 @@ export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     onUpdateProfile({
+      name,
+      npsn,
       headmaster,
       nipHeadmaster,
+      committeeChair,
       address,
       totalTeachers: Number(totalTeachers),
       totalStudents: Number(totalStudents),
@@ -290,9 +296,9 @@ export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) 
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
             <Info className="w-5 h-5 text-blue-600" />
-            Profil & Data Sekolah SMAN 1 Contoh
+            Profil & Data Sekolah {profile.name}
           </h2>
-          <p className="text-xs text-slate-500 mt-1">Kelola data umum kelembagaan, personil tendik, dan data statistik peserta didik</p>
+          <p className="text-xs text-slate-500 mt-1">Kelola data umum kelembagaan, pejabat komite, personil tendik, dan data statistik peserta didik</p>
         </div>
 
         <button
@@ -308,8 +314,38 @@ export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) 
         <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm lg:col-span-2">
           {isEditing ? (
             <form onSubmit={handleSave} className="space-y-4 text-xs">
-              <h3 className="text-sm font-bold text-slate-800 mb-2">Edit Identitas Sekolah</h3>
+              <h3 className="text-sm font-bold text-slate-800 mb-2">Edit Identitas Sekolah & Komite</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1 md:col-span-2">
+                  <label className="text-[11px] font-semibold text-slate-500">Nama Satuan Sekolah / Pendidikan</label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-2 focus:ring-2 focus:ring-blue-500 outline-hidden font-bold"
+                    required
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-slate-500">NPSN (Nomor Pokok Sekolah Nasional)</label>
+                  <input
+                    type="text"
+                    value={npsn}
+                    onChange={(e) => setNpsn(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-2 focus:ring-2 focus:ring-blue-500 outline-hidden font-mono"
+                    required
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-semibold text-slate-500">Nama Pejabat Komite Sekolah</label>
+                  <input
+                    type="text"
+                    value={committeeChair}
+                    onChange={(e) => setCommitteeChair(e.target.value)}
+                    placeholder="cth: Ir. H. Syarifudin, M.T."
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-2 focus:ring-2 focus:ring-blue-500 outline-hidden"
+                  />
+                </div>
                 <div className="space-y-1">
                   <label className="text-[11px] font-semibold text-slate-500">Nama Kepala Sekolah</label>
                   <input
@@ -355,7 +391,7 @@ export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) 
                     className="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-2 focus:ring-2 focus:ring-blue-500 outline-hidden"
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 md:col-span-2">
                   <label className="text-[11px] font-semibold text-slate-500">Jumlah Rombel (Kelas)</label>
                   <input
                     type="number"
@@ -390,8 +426,17 @@ export function DataSekolahView({ profile, onUpdateProfile }: DataSekolahProps) 
                   <p className="text-slate-400 text-[11px] mt-0.5 font-medium">NIP: {profile.nipHeadmaster}</p>
                 </div>
                 <div>
+                  <p className="text-slate-400 font-semibold uppercase text-[10px]">Pejabat / Ketua Komite Sekolah</p>
+                  <p className="text-slate-800 font-bold mt-1 text-sm">{profile.committeeChair || 'Ir. H. Syarifudin, M.T.'}</p>
+                  <p className="text-slate-400 text-[11px] mt-0.5 font-medium">Komite Sekolah {profile.name}</p>
+                </div>
+                <div>
                   <p className="text-slate-400 font-semibold uppercase text-[10px]">Akreditasi BAN-SM</p>
                   <p className="text-emerald-600 font-bold mt-1 text-sm">{profile.accreditation}</p>
+                </div>
+                <div>
+                  <p className="text-slate-400 font-semibold uppercase text-[10px]">Jenjang / Bentuk Pendidikan</p>
+                  <p className="text-slate-800 font-bold mt-1 text-sm">{profile.grade}</p>
                 </div>
                 <div className="sm:col-span-2">
                   <p className="text-slate-400 font-semibold uppercase text-[10px]">Alamat Lengkap</p>
@@ -479,11 +524,19 @@ export function LaporanMonevView({ workplans, activities, logs, teachers, profil
       {/* Printable Sheet Area */}
       <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-8 max-w-4xl mx-auto space-y-6 text-slate-800 print:p-0 print:border-none print:shadow-none" id="laporan-cetak-sheet">
         {/* Document Header */}
-        <div className="border-b-2 border-double border-slate-800 pb-4 text-center">
-          <h1 className="text-lg font-bold uppercase tracking-wider">Pemerintah Provinsi DKI Jakarta</h1>
-          <h2 className="text-sm font-bold uppercase">Dinas Pendidikan Wilayah Kota Administrasi Jakarta Barat</h2>
-          <h3 className="text-base font-black uppercase text-blue-900">{profile.name}</h3>
-          <p className="text-[10px] text-slate-500 italic mt-1 font-medium">NPSN: {profile.npsn} | {profile.address}</p>
+        <div className="border-b-4 border-double border-slate-900 pb-3 flex items-center gap-4">
+          <img src="/logo_smkm.svg" alt="Logo SMKS Muhammadiyah Sampit" className="w-20 h-20 object-contain shrink-0" />
+          <div className="flex-1 text-center pr-10">
+            <h1 className="text-xs font-bold uppercase tracking-wider text-slate-700">MAJELIS PENDIDIKAN DASAR MENENGAH DAN PNF</h1>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">PIMPINAN DAERAH MUHAMMADIYAH KOTAWARINGIN TIMUR</h2>
+            <h3 className="text-base font-black uppercase text-blue-950 mt-0.5">{profile.name}</h3>
+            <p className="text-[10px] text-slate-700 font-semibold mt-0.5">
+              TERAKREDITASI "A" | NPSN: {profile.npsn}
+            </p>
+            <p className="text-[9px] text-slate-500 italic font-medium">
+              {profile.address}
+            </p>
+          </div>
         </div>
 
         {/* Document Title */}
@@ -574,7 +627,7 @@ export function LaporanMonevView({ workplans, activities, logs, teachers, profil
         <div className="pt-10 flex justify-end text-xs" id="laporan-signatures">
           <div className="text-center space-y-12 w-64">
             <div>
-              <p className="font-medium text-slate-500">Jakarta, {new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+              <p className="font-medium text-slate-500">Sampit, {new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
               <p className="font-bold">Kepala Sekolah {profile.name},</p>
             </div>
             <div>

@@ -10,6 +10,17 @@ export interface SchoolWorkplan {
   academicYear: string;
 }
 
+export interface DriveDocument {
+  id: string;
+  title: string;
+  driveUrl: string;
+  fileType: 'PDF' | 'DOCX' | 'XLSX' | 'Folder' | 'Gambar' | 'Spreadsheet' | 'Lainnya';
+  category?: 'SK & Surat Tugas' | 'LPJ & Keuangan' | 'Modul & Proposal' | 'Presensi & Dokumentasi' | 'Laporan Evaluasi' | 'Lainnya';
+  status: 'Tersimpan' | 'Perlu Revisi' | 'Draft' | 'Belum Ada';
+  uploadedAt?: string;
+  fileSize?: string;
+}
+
 export interface ProgramActivity {
   id: string;
   code: string;
@@ -20,6 +31,8 @@ export interface ProgramActivity {
   month: string;
   pic: string;
   notes?: string;
+  driveFolderUrl?: string;
+  driveDocs?: DriveDocument[];
 }
 
 export interface TeacherPerformance {
@@ -96,6 +109,7 @@ export interface SchoolProfile {
   npsn: string;
   headmaster: string;
   nipHeadmaster: string;
+  committeeChair?: string;
   address: string;
   grade: string;
   accreditation: string;

@@ -469,6 +469,7 @@ export default function App() {
           <MonitoringProgramView
             activities={activities}
             onUpdateActivity={handleUpdateActivity}
+            onAddActivity={handleAddActivity}
           />
         );
       case 'evaluasi-guru':
@@ -528,11 +529,13 @@ export default function App() {
           <RapbsView
             revenues={revenues}
             expenses={expenses}
+            workplans={workplans}
             profile={profile}
             onAddRevenue={handleAddRevenue}
             onDeleteRevenue={handleDeleteRevenue}
             onAddExpense={handleAddExpense}
             onDeleteExpense={handleDeleteExpense}
+            onNavigateToRks={() => setCurrentMenu('rencana-kerja')}
           />
         );
       case 'tindak-lanjut':
