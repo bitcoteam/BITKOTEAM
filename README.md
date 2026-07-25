@@ -1,0 +1,1 @@
+This application is designed to assist the school principal in carrying out structured, systematic, and efficient supervision activities for all learning and operational processes at SMKS Muhammadiyah Sampit. It supports the implementation of quality education management in accordance with national education standards and Muhammadiyah educational principles.
